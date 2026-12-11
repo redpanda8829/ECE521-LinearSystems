@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pid_gains method="RLS identification + pole placement + grid search">
+  <!-- tau = g(q) + kp*e + ki*integral(e) - kd*qdot;  kp [Nm/rad], ki [Nm/(rad s)], kd [Nm s/rad] -->
+  <joint name="shoulder_pan" kp="140.715" ki="452.297" kd="2.81352" />
+  <joint name="shoulder_lift" kp="145.349" ki="467.194" kd="2.95567" />
+  <joint name="elbow_flex" kp="97.2412" ki="312.561" kd="1.48082" />
+  <joint name="wrist_flex" kp="81.8166" ki="262.982" kd="1.00804" />
+  <joint name="wrist_roll" kp="80.9146" ki="260.083" kd="0.980452" />
+  <identified_model>
+    <joint name="shoulder_pan" inertia="0.0348995" damping="1.50006" />
+    <joint name="shoulder_lift" inertia="0.0360489" damping="1.49998" />
+    <joint name="elbow_flex" inertia="0.0241174" damping="1.50009" />
+    <joint name="wrist_flex" inertia="0.0202918" damping="1.50003" />
+    <joint name="wrist_roll" inertia="0.0200681" damping="1.49997" />
+  </identified_model>
+  <tuning omega="60" integral_ratio="0.06" cost="12.0048" effort_weight="2" />
+</pid_gains>
